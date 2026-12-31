@@ -1,0 +1,42 @@
+{
+  "name": "hub",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --import tsx --test features/*/*.test.ts features/*.test.ts",
+    "dev": "HUB_DEMO=1 next dev -H 127.0.0.1 -p 3210",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3210",
+    "worker": "tsx worker.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/nunito": "^6.0.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "chess.js": "^1.4.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.17",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

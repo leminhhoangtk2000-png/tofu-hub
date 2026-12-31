@@ -1,0 +1,44 @@
+x-runtime: &runtime
+  image: tofu-hub:pilot
+  env_file: ${HUB_ENV_FILE:-.env}
+  environment:
+    HUB_DEMO: "0"
+    HUB_DATA_DIR: /app/.data
+    DATABASE_URL: postgresql://hub:${POSTGRES_PASSWORD:?set-alphanumeric-password}@db:5432/hub
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: hub
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hub"]
+      interval: 5s
+      retries: 12
+  web:
+    <<: *runtime
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?configure-auth}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?configure-auth}
+        NEXT_PUBLIC_DISCORD_INVITE: ${NEXT_PUBLIC_DISCORD_INVITE:-}
+    ports: ["127.0.0.1:3210:3210"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3210/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    volumes: ["media:/app/.data"]
+  worker:
+    <<: *runtime
+    command: ["npm","run","worker"]
+volumes:
+  postgres:
+  media:

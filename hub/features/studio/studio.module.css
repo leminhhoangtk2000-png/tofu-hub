@@ -1,0 +1,240 @@
+:global(.world .stage-page):has(.studio) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: max(76px, calc(60px + env(safe-area-inset-top))) 4vw 70px;
+  background: radial-gradient(ellipse at top, #895d7bdd, #342441f5 78%);
+  color: #fff8e8;
+}
+:global(.world .stage-page):has(.studio)::before {
+  display: none;
+}
+.studio {
+  max-width: 1060px;
+  margin: auto;
+  position: relative;
+  line-height: 1.4;
+}
+.studio h1 {
+  font-size: clamp(24px, 4vw, 44px);
+  line-height: 1.1;
+  color: inherit;
+  margin: 6px 0;
+}
+.studio h3,
+.studio h2,
+.studio p {
+  color: inherit;
+  margin: 10px 0;
+}
+.studio small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.studio .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.studio .head button {
+  flex-shrink: 0;
+}
+.layout,
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(335px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.layout > div,
+.demo,
+.studio aside,
+.watch,
+.cards button {
+  background: #fff9e9;
+  color: #3c2c33;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 25px;
+  box-shadow: 0 6px #2c183c66;
+}
+.layout > div {
+  position: sticky;
+  top: 0;
+}
+.demo {
+  align-items: center;
+}
+.watch {
+  max-width: 790px;
+  margin: auto;
+}
+.player {
+  width: 100%;
+  min-width: 0;
+}
+.player canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  max-height: none;
+}
+.tools,
+.studio .tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.tools:empty {
+  display: none;
+}
+.studio button,
+.player .tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  min-height: 39px;
+  background: #f5e7cf;
+  color: #422739;
+  border-radius: 22px;
+  padding: 8px 13px;
+  box-shadow: none;
+  border: 0;
+  line-height: 1.2;
+}
+.studio button:hover,
+.player .tools button:hover {
+  background: #ffdf96;
+}
+.studio button[aria-pressed="true"],
+.player .tools button:first-child {
+  background: #224f47;
+  color: #fff9e6;
+}
+.studio button.primary {
+  background: #fc7333;
+  color: #371b23;
+  font-weight: 850;
+}
+.studio button:disabled {
+  opacity: 0.5;
+}
+.studio button i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.reply {
+  background: #ffebc8;
+  border-radius: 18px;
+  padding: 15px;
+  margin: 16px 0;
+}
+.reply p,
+.studio .hint {
+  font-size: 14px;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.keys button {
+  flex-direction: column;
+  padding: 9px 0;
+  min-width: 0;
+  border-radius: 12px;
+  min-height: 56px;
+}
+.studio label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.studio label input:not([type="checkbox"]),
+.studio select {
+  display: block;
+  padding: 10px;
+  border: 1px solid #ccac91;
+  border-radius: 12px;
+  width: 100%;
+  background: #fff;
+  color: #342332;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.studio label.check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-weight: 500;
+}
+.studio label.check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.studio aside > small {
+  margin-top: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 15px;
+  margin: 16px 0;
+}
+.studio .cards button {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px;
+  max-width: 420px;
+  text-align: left;
+  background: #fff9e9;
+  overflow: hidden;
+}
+.cards img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.cards strong {
+  font-size: 19px;
+}
+@media (max-width: 830px) {
+  .layout,
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .layout > div {
+    position: static;
+  }
+  .studio .tools button,
+  .player .tools button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .studio .head small {
+    font-size: 10px;
+  }
+  .studio .head button {
+    padding: 8px 12px;
+  }
+}
+
+.studio .head small, .studio > .tools small {color:#fff1bc}
+.studio .keys button[aria-pressed=true] small {color:#ffdd8b}
+.studio .cards button strong {text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}

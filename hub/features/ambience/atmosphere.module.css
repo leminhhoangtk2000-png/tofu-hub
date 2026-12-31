@@ -1,0 +1,125 @@
+button.music.music {
+  display: flex;
+  position: relative;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  width: 42px;
+  padding: 0;
+  border-radius: 50%;
+  color: #493424;
+  background: #fff9e9;
+}
+button.music.music[aria-pressed="true"] {
+  color: #fff9e9;
+  background: #255443;
+}
+.music span {
+  position: absolute;
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  right: -2px;
+  bottom: 0;
+  padding: 3px 4px;
+  background: #ff692f;
+  border-radius: 10px;
+  height: 15px;
+}
+.music i {
+  width: 2px;
+  height: 8px;
+  border-radius: 3px;
+  background: white;
+  transform-origin: bottom;
+  animation: meter 0.6s ease-in-out infinite alternate;
+}
+.music i:nth-child(2) {
+  animation-delay: -0.35s;
+  height: 10px;
+}
+.music i:last-child {
+  animation-delay: -0.18s;
+  height: 6px;
+}
+@keyframes meter {
+  to {
+    transform: scaleY(0.32);
+  }
+}
+.burst {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.burst i,
+.burst b {
+  position: absolute;
+  pointer-events: none;
+}
+.burst i {
+  width: 42px;
+  height: 42px;
+  top: -21px;
+  left: -21px;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.burst b {
+  width: 15px;
+  height: 15px;
+  top: -7px;
+  left: -7px;
+  clip-path: polygon(
+    50% 0,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0 50%,
+    37% 37%
+  );
+}
+.burst b:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  clip-path: circle(50%);
+}
+@media (max-width: 950px) {
+  button.music.music {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+  :global(.room-title):has(.music) {
+    max-width: 96vw;
+    gap: 6px;
+  }
+  :global(.room-title):has(.music) h1,
+  :global(.play-bar):has(.music) b {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :global(.play-bar):has(.music) {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  :global(.play-bar):has(.music):has(:global(.activity-waitlist)) b {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music i {
+    animation: none;
+  }
+  .burst {
+    display: none;
+  }
+}

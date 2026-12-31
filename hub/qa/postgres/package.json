@@ -1,0 +1,1 @@
+{"name":"tofu-postgres-qa","private":true,"dependencies":{"embedded-postgres":"16.16.0-beta.19"}}

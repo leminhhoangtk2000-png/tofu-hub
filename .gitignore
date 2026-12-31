@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.data/
+.netlify/
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.p12
+owner-key.txt
